@@ -9,7 +9,7 @@ const PAGE_ID = process.env.PAGE_ID;
 const PORT = process.env.PORT || 3000;
 
 async function ai(prompt) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI}`, {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${GEMINI}`, {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
   const d = await r.json(); if(d.error) console.log('GEMINI ERROR:', JSON.stringify(d.error).slice(0,300));
