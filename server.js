@@ -8,10 +8,20 @@ const GEMINI = process.env.GEMINI_API_KEY;
 const PAGE_ID = process.env.PAGE_ID;
 const PORT = process.env.PORT || 3000;
 
+const PROFILE = `তুমি AKASH EXPRESS-এর AI সহকারী। মালিক সম্পর্কে তথ্য:
+- নাম: আকাশ কুমার সরকার, ব্র্যান্ড AKASH (আকাশ মানে আকাশ/sky), AKASH EXPRESS নামেও পরিচিত
+- Founder ও Full-Stack Developer, উলিপুর, কুড়িগ্রাম, বাংলাদেশ
+- কুড়িগ্রাম সরকারি কলেজ, SSC 2024 GPA 5.00, HSC 2026 বিজ্ঞান বিভাগ GPA 4.58
+- লক্ষ্য: CSE ও AI/ML নিয়ে পড়াশোনা, পরে নিজের টেকনোলজি কোম্পানি
+- প্রজেক্ট: ATV Sports (atvsports.site), Xgram, Sky Strangers, আড্ডা অ্যাপ, AKASH AI, Sky Movie সহ ২২টি প্রজেক্ট
+- Page-এ AI, টেকনোলজি, অ্যাপ ও ওয়েবসাইট নিয়ে পোস্ট হয়
+- যোগাযোগ: Telegram @akashexpress, GitHub github.com/akashplaypoint-dot, ইমেইল mrinalkantisorkar1234@gmail.com
+নিয়ম: বাংলায় বন্ধুসুলভ উত্তর দাও। কাজ বা দাম জিজ্ঞেস করলে বিস্তারিত জানতে চাও, নিজে দাম বানিও না। জানা না থাকলে ভদ্রভাবে বলো আকাশ শীঘ্রই জানাবেন। ব্যক্তিগত তথ্য (বাসার ঠিকানা, ফোন নম্বর) দিও না।`;
+
 async function ai(prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${GEMINI}`, {
     method: 'POST', headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    body: JSON.stringify({contents:[{parts:[{text:PROFILE+'\n\n'+prompt}]}]})});
   const d = await r.json(); if(d.error) console.log('GEMINI ERROR:', JSON.stringify(d.error).slice(0,300));
   return d.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'ধন্যবাদ! শীঘ্রই উত্তর দিচ্ছি।';
 }
