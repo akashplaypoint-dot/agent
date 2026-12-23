@@ -34,13 +34,13 @@ const server = http.createServer(async (req, res) => {
     req.on('end', async () => {
       res.end('EVENT_RECEIVED');
       try {
-        const body = JSON.parse(data);
+        const body = JSON.parse(data); console.log('WEBHOOK:', JSON.stringify(body).slice(0,500));
         for (const entry of body.entry || []) {
           // Messenger messages
           for (const ev of entry.messaging || []) {
             if (ev.message?.text && ev.sender?.id !== PAGE_ID) {
               const reply = await ai(`তুমি আকাশ এক্সপ্রেসের Facebook Page-এর সহকারী। এই মেসেজের ভদ্র, বন্ধুসুলভ বাংলায় উত্তর দাও, ১-৩ লাইন: "${ev.message.text}"`);
-              await fb('me/messages', {recipient:{id:ev.sender.id}, message:{text:reply}});
+              console.log('REPLY:', reply); const out = await fb('me/messages', {recipient:{id:ev.sender.id}, message:{text:reply}});
             }
           }
           // Page comments
