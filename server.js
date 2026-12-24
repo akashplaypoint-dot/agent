@@ -140,7 +140,10 @@ setInterval(async () => {
       lastPostSlot=slot;
       const topic=topics[(now.getDate()+now.getHours())%topics.length];
       const text=await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic}"`);
-      const out=await fb(`${PAGE_ID}/feed`,{message:text});
+      const imgPrompt=encodeURIComponent('futuristic technology illustration about '+topic+', dark navy and cyan, premium, no text');
+      const imgUrl=`https://image.pollinations.ai/prompt/${imgPrompt}?width=1200&height=630&nologo=true`;
+      let out=await fb(`${PAGE_ID}/photos`,{url:imgUrl,caption:text});
+      if(out.error){ console.log('PHOTO POST ERROR', JSON.stringify(out.error).slice(0,200)); out=await fb(`${PAGE_ID}/feed`,{message:text}); }
       console.log('AUTO POST:', topic, JSON.stringify(out).slice(0,200));
     }
   } catch(e){ console.log('AUTO POST ERROR', String(e).slice(0,200)); }
