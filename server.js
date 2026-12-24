@@ -120,8 +120,10 @@ const server = http.createServer(async (req, res) => {
     let data=''; req.on('data',c=>data+=c);
     req.on('end', async () => {
       const {topic} = JSON.parse(data || '{}');
-      const text = await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ: "${topic||'নতুন AI টুল'}"`);
-      const out = await fb(`${PAGE_ID}/feed`, {message: text});
+      const text = await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic||'নতুন AI টুল'}"`);
+      const imgUrl=`https://image.pollinations.ai/prompt/${encodeURIComponent('futuristic technology illustration, dark navy and cyan, premium, no text')}?width=1200&height=630&nologo=true`;
+      let out = await fb(`me/photos`, {url:imgUrl,caption:text});
+      if(out.error) out = await fb(`me/feed`, {message: text});
       res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(out));
     });
     return;
@@ -142,8 +144,8 @@ setInterval(async () => {
       const text=await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic}"`);
       const imgPrompt=encodeURIComponent('futuristic technology illustration about '+topic+', dark navy and cyan, premium, no text');
       const imgUrl=`https://image.pollinations.ai/prompt/${imgPrompt}?width=1200&height=630&nologo=true`;
-      let out=await fb(`${PAGE_ID}/photos`,{url:imgUrl,caption:text});
-      if(out.error){ console.log('PHOTO POST ERROR', JSON.stringify(out.error).slice(0,200)); out=await fb(`${PAGE_ID}/feed`,{message:text}); }
+      let out=await fb(`me/photos`,{url:imgUrl,caption:text});
+      if(out.error){ console.log('PHOTO POST ERROR', JSON.stringify(out.error).slice(0,200)); out=await fb(`me/feed`,{message:text}); }
       console.log('AUTO POST:', topic, JSON.stringify(out).slice(0,200));
     }
   } catch(e){ console.log('AUTO POST ERROR', String(e).slice(0,200)); }
