@@ -23,3 +23,12 @@ ATV Sports (atvsports.site — sports website, app, Telegram channel/bot), Xgram
 
 ## যোগাযোগ
 Telegram: @akashexpress, GitHub: github.com/akashplaypoint-dot, Email: mrinalkantisorkar1234@gmail.com, Website: atvsports.site, ATV Sports Telegram: t.me/Atvsports
+
+
+## সম্পূর্ণ প্রজেক্ট পোর্টফোলিও (AKASH EXPRESS)
+ওয়েবসাইট ও সফটওয়্যার: ATV Sports (atvsports.site, Telegram @Atvsports, bot @atvsports_bot), Xgram (messenger, com.xgram.app, github.com/akashplaypoint-dot/xgram), cum.bd (domain/hosting/digital services), AKASH AI (Facebook Page management AI agent), SkyTube (video player/downloader), Matchfly TV, Deshi News (deshi.site), BD Top Brands, AKASH EXPRESS Portfolio, API Viewer, Smart Notes, Website Builder & Hosting Platform, Chromium-based Browser (পরিকল্পিত), Photo Card & Utility Website, Scroll Metre, Sky Strangers (sky-strangers.netlify.app — anonymous chat), আড্ডা (Android social app)।
+Android অ্যাপ: SAS Calculator / Scientific Calculator (Play Store), Axi Calm and Meditation, Sky Movie।
+গেম: Galaxy Attack: Space Shooter, Fight Runner, eCarrom (online multiplayer carrom), GULI (offline 3D marble, AI opponent), Ant Fight, 3D Endless Runner, Arrow Escape (100+ levels puzzle), Stickman Obstacle/Runner।
+Telegram বট ও Mini App: ATV Sports Bot, Akash Search Bot (Python, Aiogram 3), Video Download Bot, Auto Translator Bot, Galaxy War Payment Bot (Google Play payment verification, github.com/akashplaypoint-dot/galaxy-war-payment-bot), Mining Mini App, Ads Watching Mini App।
+AI ও ব্যবসায়িক ধারণা: Apocalyptic AI, AI SaaS Platform, API Reseller, Domain Reselling, Hosting Business, Software Development Agency, Swapno Super Shop Franchise, University Recruitment/Referral।
+মোট ৪৩টি inventory entry; সবগুলো সম্পূর্ণ প্রকাশিত নয় — কিছু development-এ, কিছু পরিকল্পনাধীন। কেউ জিজ্ঞেস করলে এভাবেই সৎভাবে বলো, সব completed দাবি করো না।
