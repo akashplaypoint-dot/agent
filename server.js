@@ -138,7 +138,7 @@ setInterval(async () => {
   try {
     const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka'}));
     const slot = now.toDateString()+'-'+now.getHours();
-    if ([9,10,11,12,13,15,16,17,19,20].includes(now.getHours())) && now.getMinutes()<2 && lastPostSlot!==slot) {
+    if ([9,10,11,12,13,15,16,17,19,20].includes(now.getHours()) && now.getMinutes()<2 && lastPostSlot!==slot) {
       lastPostSlot=slot;
       const topic=topics[(now.getDate()+now.getHours())%topics.length];
       const text=await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic}"`);
