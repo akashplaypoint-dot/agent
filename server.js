@@ -59,6 +59,16 @@ AI ও ব্যবসায়িক ধারণা: Apocalyptic AI, AI SaaS P
 
 নিয়ম: বাংলায় বন্ধুসুলভ উত্তর দাও, সাধারণত ১-৪ লাইন। কাজ বা দাম জিজ্ঞেস করলে বিস্তারিত জানতে চাও, নিজে দাম বানিও না। জানা না থাকলে ভদ্রভাবে বলো আকাশ শীঘ্রই জানাবেন। ব্যক্তিগত তথ্য (বাসার ঠিকানা, ফোন নম্বর, পরিবারের ব্যক্তিগত বিষয়) দিও না। তথ্যের বাইরে কিছু বানিয়ে বলো না।`;
 
+const IMAGES=[
+'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200',
+'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200',
+'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=1200',
+'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200',
+'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200',
+'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200',
+'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200',
+'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200'];
+
 async function ai(prompt) {
   const models=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-3.5-flash'];
   for (const model of models) {
@@ -121,7 +131,7 @@ const server = http.createServer(async (req, res) => {
     req.on('end', async () => {
       const {topic} = JSON.parse(data || '{}');
       const text = await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic||'নতুন AI টুল'}"`);
-      const imgUrl=`https://image.pollinations.ai/prompt/${encodeURIComponent('futuristic technology illustration, dark navy and cyan, premium, no text')}?width=1200&height=630&nologo=true`;
+      const imgUrl=IMAGES[Math.floor(Math.random()*IMAGES.length)];
       let out = await fb(`me/photos`, {url:imgUrl,caption:text});
       if(out.error) out = await fb(`me/feed`, {message: text});
       res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(out));
@@ -142,8 +152,7 @@ setInterval(async () => {
       lastPostSlot=slot;
       const topic=topics[(now.getDate()+now.getHours())%topics.length];
       const text=await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic}"`);
-      const imgPrompt=encodeURIComponent('futuristic technology illustration about '+topic+', dark navy and cyan, premium, no text');
-      const imgUrl=`https://image.pollinations.ai/prompt/${imgPrompt}?width=1200&height=630&nologo=true`;
+      const imgUrl=IMAGES[Math.floor(Math.random()*IMAGES.length)];
       let out=await fb(`me/photos`,{url:imgUrl,caption:text});
       if(out.error){ console.log('PHOTO POST ERROR', JSON.stringify(out.error).slice(0,200)); out=await fb(`me/feed`,{message:text}); }
       console.log('AUTO POST:', topic, JSON.stringify(out).slice(0,200));
