@@ -129,16 +129,16 @@ const server = http.createServer(async (req, res) => {
   res.statusCode = 404; res.end('not found');
 });
 
-// Daily auto-post: 10:00 and 19:00 Asia/Dhaka
+// Daily auto-post: 10 posts/day Asia/Dhaka
 const topics=['নতুন AI টুল ও তার ব্যবহার','AI দিয়ে অ্যাপ/ওয়েবসাইট বানানো','প্রোগ্রামিং শেখার টিপস','ATV Sports ও খেলাধুলা প্রযুক্তি','ভবিষ্যতের AI ও Robotics','Android অ্যাপ ডেভেলপমেন্ট টিপস','Telegram বট ও অটোমেশন'];
 let lastPostSlot='';
 setInterval(async () => {
   try {
     const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka'}));
     const slot = now.toDateString()+'-'+now.getHours();
-    if ((now.getHours()===10 || now.getHours()===19) && now.getMinutes()<2 && lastPostSlot!==slot) {
+    if ([9,10,11,12,13,15,16,17,19,20].includes(now.getHours())) && now.getMinutes()<2 && lastPostSlot!==slot) {
       lastPostSlot=slot;
-      const topic=topics[now.getDate()%topics.length];
+      const topic=topics[(now.getDate()+now.getHours())%topics.length];
       const text=await ai(`আকাশ এক্সপ্রেসের Facebook Page-এর জন্য এই বিষয়ে আকর্ষণীয় বাংলা পোস্ট লেখো, হ্যাশট্যাগসহ, ৫-৮ লাইন: "${topic}"`);
       const out=await fb(`${PAGE_ID}/feed`,{message:text});
       console.log('AUTO POST:', topic, JSON.stringify(out).slice(0,200));
