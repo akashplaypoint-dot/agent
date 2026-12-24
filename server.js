@@ -18,12 +18,20 @@ const PROFILE = `তুমি AKASH EXPRESS-এর AI সহকারী। ম�
 - যোগাযোগ: Telegram @akashexpress, GitHub github.com/akashplaypoint-dot, ইমেইল mrinalkantisorkar1234@gmail.com
 নিয়ম: বাংলায় বন্ধুসুলভ উত্তর দাও। কাজ বা দাম জিজ্ঞেস করলে বিস্তারিত জানতে চাও, নিজে দাম বানিও না। জানা না থাকলে ভদ্রভাবে বলো আকাশ শীঘ্রই জানাবেন। ব্যক্তিগত তথ্য (বাসার ঠিকানা, ফোন নম্বর) দিও না।`;
 
-async function ai(prompt, tries=3) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${GEMINI}`, {
-    method: 'POST', headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({contents:[{parts:[{text:PROFILE+'\n\n'+prompt}]}]})});
-  const d = await r.json(); if(d.error){ console.log('GEMINI ERROR:', JSON.stringify(d.error).slice(0,300)); if(tries>1){ await new Promise(r=>setTimeout(r,3000)); return ai(prompt,tries-1);} }
-  return d.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'ধন্যবাদ! শীঘ্রই উত্তর দিচ্ছি।';
+async function ai(prompt) {
+  const models=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-3.5-flash'];
+  for (const model of models) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI}`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({contents:[{parts:[{text:PROFILE+'\n\n'+prompt}]}]})});
+      const d = await r.json();
+      if (d.error) { console.log('GEMINI ERROR', model, JSON.stringify(d.error).slice(0,200)); continue; }
+      const text = d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('').trim();
+      if (text) { console.log('MODEL OK:', model); return text; }
+    } catch(e) { console.log('GEMINI FAIL', model, String(e).slice(0,200)); }
+  }
+  return 'ধন্যবাদ! শীঘ্রই উত্তর দিচ্ছি।';
 }
 async function fb(path, body) {
   const r = await fetch(`https://graph.facebook.com/v21.0/${path}?access_token=${PAGE_TOKEN}`, {
